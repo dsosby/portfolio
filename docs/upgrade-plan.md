@@ -368,8 +368,8 @@ The exact import specifiers should be confirmed by running `deno install npm:vit
 
 1. **Are there any `_500.tsx` or other error pages?** No — only `_404.tsx` exists, which simplifies the error page merge.
 
-2. **Is `routes/api/joke.ts` still used?** It appears to be a leftover example route. Consider whether to keep it.
+2. **Is `routes/api/joke.ts` still used?** It appears to be a leftover example route. Consider whether to keep it. DECISION: It is now deleted
 
-3. **`static/site.css` contents:** Review this file before migration to determine what to keep vs. replace with Tailwind utilities.
+3. **`static/site.css` contents:** Review this file before migration to determine what to keep vs. replace with Tailwind utilities. DECISION: These should be kept, though they may need upgrades. This is the style of the site. The existing site can be examined at https://sosby.dev today
 
-4. **Dotenv loading:** The `.env` file is loaded via `$std/dotenv/load.ts` in `main.ts` and via a direct std URL in `dev.ts`. Decide whether to continue using this approach or switch to Deno 2's `--env` flag.
+4. **Dotenv loading:** The `.env` file is loaded via `$std/dotenv/load.ts` in `main.ts` and via a direct std URL in `dev.ts`. Decide whether to continue using this approach or switch to Deno 2's `--env` flag. DECISION: Migrate to Deno 2's built-in Deno.env method. It supports .env file reads by running with `deno run --env-file` to read the default environment file.
