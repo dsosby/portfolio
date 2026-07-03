@@ -1,4 +1,4 @@
-import { Head } from "$fresh/runtime.ts";
+import { Head } from "fresh/runtime";
 import Logo from "@/components/Logo.tsx";
 
 export default function Error404() {

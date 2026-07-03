@@ -15,7 +15,7 @@ export default {
         midnightGreen: "#004346",
         mint: "#09BC8A",
         shamrockGreen: "#079C72",
-      }
-    }
-  }
+      },
+    },
+  },
 } as Options;

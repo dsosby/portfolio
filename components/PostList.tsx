@@ -1,10 +1,11 @@
-import { Handlers, PageProps } from "$fresh/server.ts";
+import { PageProps } from "fresh";
 import { Post } from "@/data/posts.ts";
 import PostSummary from "./PostSummary.tsx";
+import { Handlers } from "fresh/compat";
 
 export type PostListProps = {
   posts: Post[];
-}
+};
 
 export default function PostList({ posts }: PostListProps) {
   return (

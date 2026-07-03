@@ -1,9 +1,10 @@
-import { Handlers } from "$fresh/server.ts";
 import Header from "@/components/Header.tsx";
 import Logo from "@/components/Logo.tsx";
+import { Handlers } from "fresh/compat";
 
 export const handler: Handlers = {
-  async POST(req, ctx) {
+  async POST(ctx) {
+    const req = ctx.req;
     const form = await req.formData();
 
     const name = form.get("name") ?? "";
@@ -70,5 +71,4 @@ export default function Contact() {
       </div>
     </>
   );
-
 }

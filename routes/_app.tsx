@@ -1,4 +1,4 @@
-import { AppProps } from "$fresh/server.ts";
+import { AppProps } from "fresh/compat";
 
 export default function App({ Component }: AppProps) {
   return (
@@ -9,7 +9,11 @@ export default function App({ Component }: AppProps) {
         <title>David Sosby | sosby.dev</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link href="/site.css" rel="stylesheet" />
         <link href="/markdown.css" rel="stylesheet" />
       </head>

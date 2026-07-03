@@ -22,7 +22,13 @@ export default function ContactForm() {
         </FieldBlock>
         <FieldBlock>
           <label class="block" for="email">Email</label>
-          <Input id="email" name="email" type="email" aria-required="true" required={true} />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            aria-required="true"
+            required={true}
+          />
         </FieldBlock>
         <FieldBlock>
           <label class="block" for="message">Message</label>

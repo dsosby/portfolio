@@ -1,11 +1,12 @@
-import { Handlers, PageProps } from "$fresh/server.ts";
+import { PageProps } from "fresh";
 import { getPost, Post } from "@/data/posts.ts";
-import { Head } from "$fresh/runtime.ts";
+import { Head } from "fresh/runtime";
 import { default as PostComponent } from "@/components/Post.tsx";
 import Header from "@/components/Header.tsx";
+import { Handlers } from "fresh/compat";
 
 export const handler: Handlers<Post> = {
-  async GET(_req, ctx) {
+  async GET(ctx) {
     const post = await getPost(ctx.params.slug);
     if (post === null) return ctx.renderNotFound();
     return ctx.render(post);
@@ -23,5 +24,5 @@ export default function PostPage({ data: post }: PageProps<Post>) {
         <PostComponent post={post} />
       </main>
     </>
-  )
+  );
 }
