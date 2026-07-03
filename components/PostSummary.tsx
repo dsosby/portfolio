@@ -1,4 +1,3 @@
-import { render } from "$gfm";
 import { Post } from "@/data/posts.ts";
 
 export type PostSummaryProps = {
