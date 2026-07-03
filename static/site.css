@@ -83,7 +83,7 @@ main p {
     filter: blur(2px);
     transform: translate3d(0vw,0,0);
   }
-  50% { 
+  50% {
     filter: blur(10px);
     transform: translate3d(30vw,0,0);
   }
