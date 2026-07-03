@@ -12,15 +12,15 @@
   },
   "fmt": { "exclude": ["_fresh"] },
   "imports": {
-    "fresh": "jsr:@fresh/core@^2.3.3",
-    "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@^1.1.2",
-    "preact": "npm:preact@^10.29.1",
-    "preact/": "npm:preact@^10.29.1/",
-    "@preact/signals": "npm:@preact/signals@^2.9.0",
-    "@preact/signals-core": "npm:@preact/signals-core@^1.8.0",
+    "fresh": "jsr:@fresh/core@2.3.3",
+    "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@1.1.2",
+    "preact": "npm:preact@10.29.1",
+    "preact/": "npm:preact@10.29.1/",
+    "@preact/signals": "npm:@preact/signals@2.9.0",
+    "@preact/signals-core": "npm:@preact/signals-core@1.8.0",
     "jsr:@std/": "jsr:@std/",
     "@/": "./",
-    "vite": "npm:vite@^8.1.2"
+    "vite": "npm:vite@8.1.2"
   },
   "compilerOptions": {
     "strict": true,
