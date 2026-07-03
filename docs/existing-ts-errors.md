@@ -1,186 +1,152 @@
 # Existing TypeScript Errors
 
-Collected after enabling strict TypeScript config
-(`deno check **/*.ts **/*.tsx`). Errors are documented here for future
-resolution — **do not fix yet**.
+Collected via `deno check **/*.ts **/*.tsx` after enabling strict TypeScript config.
+Errors are documented here for future resolution — **do not fix yet**.
+
+**Status:** E1 (the JSX runtime resolution blocker) has been resolved in `deno.json`.
+All 24 files now reach the type-checker. The 8 remaining errors are real type issues.
 
 ---
 
-## E1 — `preact/jsx-runtime` resolution failure (BLOCKING — affects all `.tsx` files)
+## E1 — `preact/jsx-runtime` resolution failure ✅ RESOLVED
 
-**Affected files:** All `.tsx` files, plus `components/Icons.ts` transitively
+**Was:** All `.tsx` files failed to type-check because Deno's import map
+implementation cannot concatenate `npm:` scheme URLs for prefix-based resolution.
+The URL spec's relative-resolution algorithm doesn't treat `npm:` as a hierarchical
+scheme, so resolving `"jsx-runtime"` against the prefix `"npm:preact@10.29.1/"`
+fails regardless of whether a semver range is present.
 
-**Error:**
-
-```
-error: Failed resolving types. Failed to resolve the specifier "preact/jsx-runtime"
-as its after-prefix portion "jsx-runtime" could not be URL-parsed relative to
-the URL prefix "npm:preact@^10.29.1/" mapped to by the prefix "preact/"
-```
-
-**Root cause:** The import map uses a semver range (`^`) in an `npm:` URL that
-serves as a prefix for the `preact/` namespace:
+**Fix applied:** Added explicit specifier entries that take priority over the prefix
+mapping, bypassing URL concatenation entirely:
 
 ```json
-"preact/": "npm:preact@^10.29.1/"
+"preact/jsx-runtime": "npm:preact@10.29.1/jsx-runtime",
+"preact/jsx-dev-runtime": "npm:preact@10.29.1/jsx-dev-runtime",
+"preact/": "npm:preact@10.29.1/"
 ```
-
-When `jsxImportSource: "preact"` causes the compiler to inject
-`import { jsx } from "preact/jsx-runtime"`, Deno tries to resolve
-`preact/jsx-runtime` by appending `jsx-runtime` to the prefix URL
-`npm:preact@^10.29.1/`. Deno's URL parser fails on this because `^` is not valid
-in a URL base used for relative resolution.
-
-**Resolution options:**
-
-1. Pin to an exact version in the import map:
-   ```json
-   "preact/": "npm:preact@10.29.1/"
-   ```
-2. Add an explicit subpath mapping for the jsx-runtime:
-   ```json
-   "preact/jsx-runtime": "npm:preact@^10.29.1/jsx-runtime",
-   "preact/": "npm:preact@^10.29.1/"
-   ```
-   (The explicit mapping takes priority over the prefix mapping.)
-
-Option 2 is preferred as it keeps the semver range for other usages while
-unblocking the jsx-runtime resolution.
 
 ---
 
-## E2 — `vite.config.ts`: No default export from `@fresh/plugin-vite`
+## E2 — `components/Button.tsx`: `type` not in `ButtonProps` (TS2339)
 
-**File:** `vite.config.ts:2`
+**File:** `components/Button.tsx:6`
 
 **Error:**
-
 ```
-TS2613: Module '"https://jsr.io/@fresh/plugin-vite/1.1.2/src/mod.ts"' has no default
-export. Did you mean to use 'import { fresh } from "jsr:@fresh/plugin-vite"' instead?
+TS2339: Property 'type' does not exist on type 'ButtonProps'.
+  const colors = props.type === "submit"
 ```
 
-**Root cause:**
+**Root cause:** `ButtonProps` is typed as `JSX.HTMLAttributes<HTMLButtonElement>`.
+In Preact's type definitions this generic interface does not surface the element-specific
+`type` attribute (a `ButtonHTMLAttributes` concern in React's type hierarchy).
 
+**Resolution:** Extend the prop type to include `type` explicitly:
 ```ts
-import fresh from "jsr:@fresh/plugin-vite"; // ❌ default import
+export type ButtonProps = JSX.HTMLAttributes<HTMLButtonElement> & {
+  type?: "button" | "submit" | "reset";
+};
 ```
-
-`@fresh/plugin-vite` exports `fresh` as a named export, not a default export.
-
-**Resolution:**
-
-```ts
-import { fresh } from "jsr:@fresh/plugin-vite";
-```
+Or use Preact's `ComponentProps<"button">` if available, which maps directly to the
+DOM element's attribute set.
 
 ---
 
-## E3 — `components/PostSummary.tsx`: Unresolved specifier `$gfm`
+## E3 — `components/ContactForm.tsx`: `name` / `type` not in `InputProps` / `TextAreaProps` / `ButtonProps` (TS2322, 4 occurrences)
 
-**File:** `components/PostSummary.tsx:1`
+**File:** `components/ContactForm.tsx:21,27,35,38`
 
-**Error (expected):** Module `$gfm` not found — specifier is not in the import
-map.
-
-**Root cause:**
-
-```ts
-import { render } from "$gfm";
+**Errors:**
+```
+TS2322: Property 'name' does not exist on type 'IntrinsicAttributes & InputProps'.
+TS2322: Property 'name' does not exist on type 'IntrinsicAttributes & TextAreaProps'.
+TS2322: Property 'type' does not exist on type 'IntrinsicAttributes & ButtonProps'.
 ```
 
-`$gfm` is not defined in `deno.json`'s `imports` map. `components/Post.tsx`
-correctly uses `"jsr:@deno/gfm"` directly; `PostSummary.tsx` has a stale/broken
-alias.
+**Root cause:** Same issue as E2 — `JSX.HTMLAttributes<T>` in Preact's types does
+not include element-specific attributes like `name` (a form-element attribute) and
+`type` (element-specific). All three component prop types are defined as plain
+`JSX.HTMLAttributes<TElement>`.
 
-**Resolution:**
-
+**Resolution:** Add the missing attributes to each component's prop type, or switch
+to Preact's `ComponentProps<"input">` / `ComponentProps<"textarea">` /
+`ComponentProps<"button">` which include the full DOM attribute sets:
 ```ts
-import { render } from "jsr:@deno/gfm";
-```
+// Input.tsx
+export type InputProps = JSX.HTMLAttributes<HTMLInputElement> & {
+  name?: string;
+};
 
-Or add to `deno.json` imports: `"$gfm": "jsr:@deno/gfm"`.
+// TextArea.tsx
+export type TextAreaProps = JSX.HTMLAttributes<HTMLTextAreaElement> & {
+  name?: string;
+};
+```
+The `Button.tsx` fix from E2 also covers the `type` error here.
 
 ---
 
-## E4 — `components/PostList.tsx`: Unused imports
+## E4 — `routes/articles.tsx`: Unused import `PostComponent` (TS6133)
 
-**File:** `components/PostList.tsx`
+**File:** `routes/articles.tsx:4`
 
-**Error (expected with `noUnusedLocals`):**
-
-- `PageProps` is imported from `"fresh"` but never used in the component.
-- `Handlers` is imported from `"fresh/compat"` but never used.
-
-**Root cause:** Stale imports left over from a prior refactor.
-
-**Resolution:** Remove the unused imports:
-
-```ts
-// Remove these two lines:
-import { PageProps } from "fresh";
-import { Handlers } from "fresh/compat";
+**Error:**
 ```
+TS6133: 'PostComponent' is declared but its value is never read.
+import { default as PostComponent } from "@/components/Post.tsx";
+```
+
+**Root cause:** Stale import — `Post` is rendered via `<PostList>`, not directly.
+
+**Resolution:** Remove the import line.
 
 ---
 
-## E5 — `routes/articles.tsx` and `routes/contact.tsx`: Fresh 1 compat patterns
+## E5 — `routes/articles.tsx` and `routes/posts/[slug].tsx`: `ctx.render()` type mismatch (TS2345)
 
-**Files:** `routes/articles.tsx`, `routes/contact.tsx`
+**Files:** `routes/articles.tsx:12`, `routes/posts/[slug].tsx:12`
 
-**Potential errors (with strict mode + Fresh 2 types):**
-
-- `import { Handlers } from "fresh/compat"` — uses the Fresh 1 compatibility
-  shim. `ctx.render()` is a Fresh 1 API that does not exist on the Fresh 2
-  `FreshContext`.
-- `import { Head } from "fresh/runtime"` — not idiomatic Fresh 2; `Head` may not
-  be typed correctly for the current Fresh version.
-
-**Root cause:** AGENTS.md documents these as known stale patterns using
-`fresh/compat`.
-
-**Resolution:** Migrate to Fresh 2 idioms:
-
-- Replace `Handlers<T>` + `ctx.render(data)` with `defineRoute` or the Fresh 2
-  `FreshContext` pattern where data is passed via `ctx.state` or returned
-  directly.
-- Remove `<Head>` usage (Fresh 2 uses a different mechanism for `<head>`
-  injection).
-
----
-
-## E6 — `components/Icons.ts`: CDN imports of `tabler_icons_tsx` fail type resolution
-
-**File:** `components/Icons.ts`
-
-**Error:** Same as E1 — the CDN-hosted icon components
-(`deno.land/x/tabler_icons_tsx@0.0.3`) internally import `preact/jsx-runtime`,
-which fails due to the import map prefix issue.
-
-**Root cause:** CDN imports from `deno.land/x/` that bundle their own JSX
-dependency resolution break when the local import map's `preact/` prefix is
-malformed for npm: URLs.
-
-**Resolution:** Fix E1 first (the `preact/jsx-runtime` import map entry).
-Alternatively, replace CDN icon imports with a local or npm-based icon package
-per the guidance in AGENTS.md:
-
-```ts
-// Switch from deno.land/x CDN to npm package, e.g.:
-export { IconBrandGithub } from "npm:@tabler/icons-preact";
+**Errors:**
 ```
+TS2345: Argument of type 'Post[]' is not assignable to parameter of type 'VNode<any>'.
+  return ctx.render(posts);
+
+TS2345: Argument of type 'Post' is not assignable to parameter of type 'VNode<any>'.
+  return ctx.render(post);
+```
+
+**Root cause:** Both routes use the Fresh 1 compat shim (`import { Handlers } from "fresh/compat"`).
+The `ctx.render()` method on the compat shim expects a `VNode` (a JSX element), but
+these handlers pass raw data (`Post[]` / `Post`). In Fresh 1, `ctx.render(data)` was
+overloaded to accept either; the compat shim types it as `VNode`-only.
+
+**Resolution:** Migrate to Fresh 2 route patterns. Two options:
+
+1. **`defineRoute`** (simple, no separate handler):
+   ```ts
+   import { defineRoute } from "fresh";
+
+   export default defineRoute(async (_req, ctx) => {
+     const posts = await getPosts();
+     return <PostList posts={posts} />;
+   });
+   ```
+
+2. **Fresh 2 `FreshContext` with `ctx.state`** (if shared handler logic is needed):
+   Pass data through `ctx.state` and return a JSX element directly from the handler.
 
 ---
 
 ## Summary Table
 
-| ID | File(s)                              | Severity | Category               | Blocks `deno check`? |
-| -- | ------------------------------------ | -------- | ---------------------- | -------------------- |
-| E1 | All `.tsx`, `Icons.ts`               | Critical | Import map / JSX setup | Yes                  |
-| E2 | `vite.config.ts`                     | High     | Wrong import style     | Yes (that file)      |
-| E3 | `components/PostSummary.tsx`         | High     | Missing import alias   | Yes (that file)      |
-| E4 | `components/PostList.tsx`            | Medium   | Unused imports         | Only with strict     |
-| E5 | `routes/articles.tsx`, `contact.tsx` | Medium   | Fresh 1 compat usage   | Partially            |
-| E6 | `components/Icons.ts`                | High     | CDN import + E1        | Yes (via E1)         |
+| ID | File(s)                                    | Severity | Category                    | Status      |
+|----|--------------------------------------------|----------|-----------------------------|-------------|
+| E1 | All `.tsx` files                           | Critical | Import map / JSX setup      | ✅ Resolved  |
+| E2 | `components/Button.tsx`                    | Medium   | Narrow prop type            | Open        |
+| E3 | `components/ContactForm.tsx`               | Medium   | Narrow prop types (3 files) | Open        |
+| E4 | `routes/articles.tsx`                      | Low      | Unused import               | Open        |
+| E5 | `routes/articles.tsx`, `posts/[slug].tsx`  | High     | Fresh 1 compat / wrong API  | Open        |
 
-**Recommended fix order:** E1 → E2 → E3 → E6 → E4 → E5
+**Remaining error count:** 8 (across 3 files)
+
+**Recommended fix order:** E4 (trivial) → E2+E3 (prop type widening) → E5 (Fresh 2 migration)
