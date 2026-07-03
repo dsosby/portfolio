@@ -1,6 +1,6 @@
-import { JSX } from "preact";
+import { type HTMLAttributes } from "preact";
 
-export type InputProps = JSX.HTMLAttributes<HTMLInputElement>;
+export type InputProps = HTMLAttributes<HTMLInputElement>;
 
 export default function Input(props: InputProps) {
   return (

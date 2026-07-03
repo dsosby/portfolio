@@ -19,6 +19,7 @@ export default function Post({ post }: PostProps) {
         class="markdown-body"
         data-color-mode="dark"
         data-dark-theme="dark"
+        // deno-lint-ignore react-no-danger
         dangerouslySetInnerHTML={{ __html: renderedPost }}
       />
     </article>

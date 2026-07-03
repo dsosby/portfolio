@@ -10,7 +10,7 @@ export default function PostList({ posts }: PostListProps) {
     <div class="w-full mx-auto">
       <ul>
         <li>
-          {posts.map((post) => <PostSummary post={post} />)}
+          {posts.map((post) => <PostSummary key={post.slug} post={post} />)}
         </li>
       </ul>
     </div>

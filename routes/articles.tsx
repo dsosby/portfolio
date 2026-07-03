@@ -1,7 +1,6 @@
 import { PageProps } from "fresh";
 import { getPosts, Post } from "@/data/posts.ts";
 import { Head } from "fresh/runtime";
-import { default as PostComponent } from "@/components/Post.tsx";
 import Header from "@/components/Header.tsx";
 import PostList from "@/components/PostList.tsx";
 import { Handlers } from "fresh/compat";

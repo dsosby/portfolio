@@ -1,6 +1,6 @@
-import { JSX } from "preact";
+import { type HTMLAttributes } from "preact";
 
-export type ButtonProps = JSX.HTMLAttributes<HTMLButtonElement>;
+export type ButtonProps = HTMLAttributes<HTMLButtonElement>;
 
 export default function Button(props: ButtonProps) {
   const colors = props.type === "submit"

@@ -27,7 +27,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             aria-required="true"
-            required={true}
+            required
           />
         </FieldBlock>
         <FieldBlock>

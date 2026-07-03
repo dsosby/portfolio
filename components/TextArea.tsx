@@ -1,6 +1,6 @@
-import { JSX } from "preact";
+import { type HTMLAttributes } from "preact";
 
-export type TextAreaProps = JSX.HTMLAttributes<HTMLTextAreaElement>;
+export type TextAreaProps = HTMLAttributes<HTMLTextAreaElement>;
 
 export default function TextArea(props: TextAreaProps) {
   return (
