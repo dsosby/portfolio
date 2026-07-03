@@ -94,73 +94,40 @@ The `Button.tsx` fix from E2 also covers the `type` error here.
 
 ---
 
-## E4 — `routes/articles.tsx`: Unused import `PostComponent` (TS6133)
+## E4 + E5 — `routes/articles.tsx` / `routes/posts/[slug].tsx`: `ctx.render()` type mismatch ✅ RESOLVED
 
-**File:** `routes/articles.tsx:4`
+**Was:** Both routes used the Fresh 1 compat `Handlers` shim. `ctx.render(data)`
+was typed to accept only a `VNode`, not raw data, causing TS2345 on
+`ctx.render(posts)` and `ctx.render(post)`. `articles.tsx` also had a TS6133
+unused `PostComponent` import.
 
-**Error:**
+**Fix applied:** Rewrote both routes as async page components using
+`createDefine().page()` — the idiomatic Fresh 2 data-fetching pattern. The
+separate handler + `ctx.render()` call is gone; data is fetched directly in the
+component body and JSX is returned inline.
 
+```tsx
+import { createDefine, HttpError } from "fresh";
+const define = createDefine();
+
+export default define.page(async (ctx) => {
+  const post = await getPost(ctx.params.slug);
+  if (post === null) throw new HttpError(404);
+  return <PostComponent post={post} />;
+});
 ```
-TS6133: 'PostComponent' is declared but its value is never read.
-import { default as PostComponent } from "@/components/Post.tsx";
-```
-
-**Root cause:** Stale import — `Post` is rendered via `<PostList>`, not
-directly.
-
-**Resolution:** Remove the import line.
-
----
-
-## E5 — `routes/articles.tsx` and `routes/posts/[slug].tsx`: `ctx.render()` type mismatch (TS2345)
-
-**Files:** `routes/articles.tsx:12`, `routes/posts/[slug].tsx:12`
-
-**Errors:**
-
-```
-TS2345: Argument of type 'Post[]' is not assignable to parameter of type 'VNode<any>'.
-  return ctx.render(posts);
-
-TS2345: Argument of type 'Post' is not assignable to parameter of type 'VNode<any>'.
-  return ctx.render(post);
-```
-
-**Root cause:** Both routes use the Fresh 1 compat shim
-(`import { Handlers } from "fresh/compat"`). The `ctx.render()` method on the
-compat shim expects a `VNode` (a JSX element), but these handlers pass raw data
-(`Post[]` / `Post`). In Fresh 1, `ctx.render(data)` was overloaded to accept
-either; the compat shim types it as `VNode`-only.
-
-**Resolution:** Migrate to Fresh 2 route patterns. Two options:
-
-1. **`defineRoute`** (simple, no separate handler):
-   ```ts
-   import { defineRoute } from "fresh";
-
-   export default defineRoute(async (_req, ctx) => {
-     const posts = await getPosts();
-     return <PostList posts={posts} />;
-   });
-   ```
-
-2. **Fresh 2 `FreshContext` with `ctx.state`** (if shared handler logic is
-   needed): Pass data through `ctx.state` and return a JSX element directly from
-   the handler.
 
 ---
 
 ## Summary Table
 
-| ID | File(s)                                   | Severity | Category                    | Status      |
-| -- | ----------------------------------------- | -------- | --------------------------- | ----------- |
-| E1 | All `.tsx` files                          | Critical | Import map / JSX setup      | ✅ Resolved |
-| E2 | `components/Button.tsx`                   | Medium   | Narrow prop type            | Open        |
-| E3 | `components/ContactForm.tsx`              | Medium   | Narrow prop types (3 files) | Open        |
-| E4 | `routes/articles.tsx`                     | Low      | Unused import               | Open        |
-| E5 | `routes/articles.tsx`, `posts/[slug].tsx` | High     | Fresh 1 compat / wrong API  | Open        |
+| ID   | File(s)                                   | Severity | Category                    | Status      |
+|------|-------------------------------------------|----------|-----------------------------|-------------|
+| E1   | All `.tsx` files                          | Critical | Import map / JSX setup      | ✅ Resolved |
+| E2   | `components/Button.tsx`                   | Medium   | Narrow prop type            | Open        |
+| E3   | `components/ContactForm.tsx`              | Medium   | Narrow prop types (3 files) | Open        |
+| E4+5 | `routes/articles.tsx`, `posts/[slug].tsx` | High     | Fresh 1 compat / wrong API  | ✅ Resolved |
 
-**Remaining error count:** 8 (across 3 files)
+**Remaining error count:** 5 (across 2 files — `Button.tsx`, `ContactForm.tsx`)
 
-**Recommended fix order:** E4 (trivial) → E2+E3 (prop type widening) → E5 (Fresh
-2 migration)
+**Recommended fix order:** E2+E3 (prop type widening on form components)
