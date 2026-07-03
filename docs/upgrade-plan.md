@@ -373,3 +373,5 @@ The exact import specifiers should be confirmed by running `deno install npm:vit
 3. **`static/site.css` contents:** Review this file before migration to determine what to keep vs. replace with Tailwind utilities. DECISION: These should be kept, though they may need upgrades. This is the style of the site. The existing site can be examined at https://sosby.dev today
 
 4. **Dotenv loading:** The `.env` file is loaded via `$std/dotenv/load.ts` in `main.ts` and via a direct std URL in `dev.ts`. Decide whether to continue using this approach or switch to Deno 2's `--env` flag. DECISION: Migrate to Deno 2's built-in Deno.env method. It supports .env file reads by running with `deno run --env-file` to read the default environment file.
+
+5. **Prism or GFM:** The site currently uses prismjs for syntax highlighting. Attempt to use it directly via Deno's GFM package (Option B).
