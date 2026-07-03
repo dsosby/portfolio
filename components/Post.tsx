@@ -1,4 +1,4 @@
-import { render } from "$gfm";
+import { render } from "jsr:@deno/gfm";
 import { Post } from "@/data/posts.ts";
 
 import "https://esm.sh/prismjs@1.29.0/components/prism-clojure?no-check";

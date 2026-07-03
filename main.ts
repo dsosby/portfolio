@@ -1,7 +1,3 @@
-import "$std/dotenv/load.ts";
+import { App, staticFiles } from "fresh";
 
-import { start } from "fresh";
-import manifest from "./fresh.gen.ts";
-import config from "./fresh.config.ts";
-
-await start(manifest, config);
+export const app = new App().use(staticFiles()).fsRoutes();

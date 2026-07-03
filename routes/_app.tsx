@@ -14,7 +14,6 @@ export default function App({ Component }: AppProps) {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        <link href="/site.css" rel="stylesheet" />
         <link href="/markdown.css" rel="stylesheet" />
       </head>
       <body class="m-0 bg-prussianBlue text-white font-body">
