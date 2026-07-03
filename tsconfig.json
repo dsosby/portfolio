@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    // Strictness
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // JSX — Preact with automatic runtime
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+
+    // Target & libs — match Deno's runtime environment
+    "target": "ESNext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+
+    // Deno-style: no emit (Deno handles transpilation)
+    "noEmit": true,
+
+    // Skip type-checking of declaration files in dependencies
+    "skipLibCheck": true
+  },
+  "exclude": ["_fresh", "node_modules"]
+}

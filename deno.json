@@ -1,7 +1,7 @@
 {
   "tasks": {
     "build": "vite build",
-    "check": "deno fmt --check && deno lint && deno check",
+    "check": "deno fmt --check && deno lint && deno check **/*.ts **/*.tsx",
     "dev": "vite",
     "preview": "deno serve -A _fresh/server.js",
     "update": "deno run -A -r jsr:@fresh/update ."
@@ -23,6 +23,11 @@
     "vite": "npm:vite@^8.1.2"
   },
   "compilerOptions": {
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   }
