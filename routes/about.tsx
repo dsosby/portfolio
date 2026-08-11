@@ -12,7 +12,7 @@ export default function About() {
         </div>
       </Header>
       <main class="container mx-auto">
-        <div class="bg-blend-lighten bg-white bg-opacity-5 rounded-lg m-5 p-5">
+        <div class="bg-blend-lighten bg-white/5 rounded-lg m-5 p-5">
           <h1 class="text-2xl font-normal tracking-wide">About</h1>
           <p class="my-2">
             I'm an experienced software engineer specializing in user-facing
