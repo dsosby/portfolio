@@ -18,5 +18,17 @@ export default function ErrorPage(props: PageProps) {
     );
   }
 
-  return <h1>Internal Server Error</h1>;
+  const isDev = Deno.env.get("DENO_ENV") !== "production" &&
+    Deno.env.get("NODE_ENV") !== "production";
+
+  return (
+    <div>
+      <h1>Internal Server Error</h1>
+      {isDev && error instanceof Error && (
+        <pre style="white-space:pre-wrap;word-break:break-all;padding:1rem;background:#111;color:#f88;font-size:0.85rem">
+          {error.stack ?? error.message}
+        </pre>
+      )}
+    </div>
+  );
 }
