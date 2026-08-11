@@ -23,7 +23,8 @@
     "jsr:@std/": "jsr:@std/",
     "@/": "./",
     "vite": "npm:vite@^7.1.4",
-    "@tailwindcss/vite": "npm:@tailwindcss/vite"
+    "@tailwindcss/vite": "npm:@tailwindcss/vite",
+    "tailwindcss": "npm:tailwindcss@4.3.3"
   },
   "nodeModulesDir": "auto",
   "compilerOptions": {

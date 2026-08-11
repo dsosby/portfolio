@@ -48,6 +48,7 @@
     "npm:preact@^10.28.2": "10.29.1",
     "npm:preact@^10.29.1": "10.29.1",
     "npm:rollup@^4.55.1": "4.62.4",
+    "npm:tailwindcss@4.3.3": "4.3.3",
     "npm:vite@^7.1.4": "7.3.6"
   },
   "jsr": {
@@ -1474,6 +1475,12 @@
       "integrity": "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="
     }
   },
+  "remote": {
+    "https://deno.land/x/tabler_icons_tsx@0.0.3/tsx/arrow-badge-right.tsx": "4209a06b192e35d6ce5db02e8f5ac6174959a2b73a9bef05ccf11f34cc4dd2fa",
+    "https://deno.land/x/tabler_icons_tsx@0.0.3/tsx/brand-github.tsx": "3e7c2e085570ebe78bf72d7ba9ad77e6519930feff5f3b653c3ba5b29b1c863b",
+    "https://deno.land/x/tabler_icons_tsx@0.0.3/tsx/brand-linkedin.tsx": "03fabd0ce7d4e7892464d77765f10ff711b5760c849515d751bbedd692a4b869",
+    "https://deno.land/x/tabler_icons_tsx@0.0.3/tsx/minus-vertical.tsx": "aa9690ca280851f456ed83a8b78fcab2d5060ad92886cd1a3e56a453d76a8e67"
+  },
   "workspace": {
     "dependencies": [
       "jsr:@fresh/core@2.3.3",
@@ -1482,6 +1489,7 @@
       "npm:@preact/signals@2.9.0",
       "npm:@tailwindcss/vite@*",
       "npm:preact@10.29.1",
+      "npm:tailwindcss@4.3.3",
       "npm:vite@^7.1.4"
     ]
   }
