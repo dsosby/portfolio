@@ -1,7 +1,7 @@
 export type MetricProps = {
   title: string;
   value: string;
-}
+};
 
 export default function Metric({ title, value }: MetricProps) {
   return (

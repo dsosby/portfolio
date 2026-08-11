@@ -2,7 +2,7 @@ import { IconArrowBadgeRight } from "@/components/Icons.ts";
 
 export type LogoProps = {
   readonly size?: "small" | "large";
-}
+};
 
 export default function Logo({ size = "small" }: LogoProps) {
   const iconSize = size === "small" ? "w-8 h-8" : "w-12 h-12";

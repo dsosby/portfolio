@@ -1,13 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Custom colors from twind.config.ts */
+  --color-carolinaBlue: #74b3ce;
+  --color-blue: #508991;
+  --color-prussianBlue: #172a3a;
+  --color-midnightGreen: #004346;
+  --color-mint: #09bc8a;
+  --color-shamrockGreen: #079c72;
+
+  /* Custom fonts */
+  --font-body: "Lato", sans-serif;
+  --font-heading: "Lato", sans-serif;
+}
 
 :root {
-  --color-carolina-blue: #74B3CE;
+  --color-carolina-blue: #74b3ce;
   --color-blue: #508991;
-  --color-prussian-blue: #172A3A;
+  --color-prussian-blue: #172a3a;
   --color-midnight-green: #004346;
-  --color-mint: #09BC8A;
+  --color-mint: #09bc8a;
   --color-body-text: rgba(255, 255, 255, 0.85);
-  --color-prominent-text: rgba(255, 255, 255, 1.0);
+  --color-prominent-text: rgba(255, 255, 255, 1);
 }
 
 body {
@@ -81,20 +95,20 @@ main p {
 @keyframes ray-movement-loop {
   0% {
     filter: blur(2px);
-    transform: translate3d(0vw,0,0);
+    transform: translate3d(0vw, 0, 0);
   }
-  50% { 
+  50% {
     filter: blur(10px);
-    transform: translate3d(30vw,0,0);
+    transform: translate3d(30vw, 0, 0);
   }
   100% {
     filter: blur(2px);
-    transform: translate3d(0vw,0,0);
+    transform: translate3d(0vw, 0, 0);
   }
 }
 
 .name {
-  text-shadow: 1px 1px 2px rgba(100,100,100,0.3);
+  text-shadow: 1px 1px 2px rgba(100, 100, 100, 0.3);
 }
 
 .pronounce {

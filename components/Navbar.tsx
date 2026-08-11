@@ -1,4 +1,4 @@
-import { IconBrandGithub, IconBrandLinkedin } from './Icons.ts';
+import { IconBrandGithub, IconBrandLinkedin } from "./Icons.ts";
 import Logo from "@/components/Logo.tsx";
 
 export default function Navbar() {
@@ -9,13 +9,15 @@ export default function Navbar() {
           <Logo />
         </a>
       </div>
-      <div class="basis-0 flex flex-row flex-wrap gap-3 mx-2 items-center">
+      <div class="flex flex-row flex-wrap gap-3 mx-2 items-center">
         <a href="/articles">
           <span class="font-light">Articles</span>
         </a>
-        {/* <a href="/career">
+        {
+          /* <a href="/career">
           <span class="font-light">Career</span>
-        </a> */}
+        </a> */
+        }
         <a href="/about">
           <span class="font-light">About</span>
         </a>

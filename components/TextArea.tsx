@@ -1,11 +1,12 @@
-import { JSX } from "preact";
+import { type JSX } from "preact";
 
-export type TextAreaProps = JSX.HTMLAttributes<HTMLTextAreaElement>;
+export type TextAreaProps = JSX.IntrinsicElements["textarea"];
 
 export default function TextArea(props: TextAreaProps) {
   return (
     <div>
-      <textarea class="appearance-none border-1 border-white rounded w-full p-2 bg-blue focus:outline-none focus:border-mint"
+      <textarea
+        class="appearance-none border-1 border-white rounded w-full p-2 bg-blue focus:outline-none focus:border-mint"
         rows={5}
         {...props}
       />

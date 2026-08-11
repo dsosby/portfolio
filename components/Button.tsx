@@ -1,9 +1,11 @@
-import { JSX } from "preact";
+import { type JSX } from "preact";
 
-export type ButtonProps = JSX.HTMLAttributes<HTMLButtonElement>;
+export type ButtonProps = JSX.IntrinsicElements["button"];
 
 export default function Button(props: ButtonProps) {
-  const colors = props.type === "submit" ? "bg-mint hover:bg-shamrockGreen" : "bg-white text-prussianBlue";
+  const colors = props.type === "submit"
+    ? "bg-mint hover:bg-shamrockGreen"
+    : "bg-white text-prussianBlue";
 
   return (
     <button

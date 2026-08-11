@@ -1,5 +1,5 @@
-import { extract } from "$std/front_matter/any.ts";
-import { join } from "$std/path/mod.ts";
+import { extract } from "jsr:@std/front-matter/any";
+import { join } from "jsr:@std/path";
 
 type Frontmatter = {
   title: string;

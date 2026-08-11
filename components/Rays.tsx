@@ -1,7 +1,5 @@
 function Ray() {
-  return (
-    <div class="ray"></div>
-  )
+  return <div class="ray"></div>;
 }
 
 export default function Rays() {
@@ -12,5 +10,5 @@ export default function Rays() {
       <Ray />
       <Ray />
     </div>
-  )
+  );
 }
